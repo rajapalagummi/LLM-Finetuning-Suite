@@ -7,7 +7,7 @@
 
 Most LLM finetuning tutorials treat the training data as a flat list of text strings. This project treats it as a structured dataset — each instruction is classified by domain and complexity before training, and that metadata is used to understand what the model is actually learning across different types of tasks.
 
-The project finetunes TinyLlama-1.1B-Chat using LoRA (Low-Rank Adaptation) on the Alpaca instruction-following dataset. LoRA keeps 97%+ of model weights frozen and trains only a small set of adapter weights — making finetuning feasible on consumer hardware including Apple Silicon M-series chips with no GPU required.
+The project finetunes TinyLlama-1.1B-Chat using LoRA (Low-Rank Adaptation) on the Alpaca instruction-following dataset. LoRA keeps 97%+ of model weights frozen and trains only a small set of adapter weights — making finetuning feasible on consumer hardware with no dedicated GPU required.
 
 The honest evaluation compares base model versus finetuned model output on held-out instructions using ROUGE scores, with sample outputs shown for direct qualitative inspection.
 
@@ -37,7 +37,6 @@ This metadata is used for dataset analysis and evaluation stratification — und
 
 ```bash
 # 1. Setup
-cd ~/Desktop/Projects/llm-finetuning-suite
 python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 
@@ -58,11 +57,9 @@ First run downloads TinyLlama (~2.2GB) and the Alpaca dataset (~50MB) automatica
 
 ---
 
-## Hardware Notes
+## Hardware
 
-Built for Apple Silicon M-series (MPS acceleration). Also runs on CUDA GPU or CPU.
-
-Recommended minimum: 8GB RAM. For 2000 samples / 3 epochs: approximately 20-40 minutes on M4.
+Runs on CPU, CUDA, and Apple Silicon MPS. Minimum 8GB RAM recommended. Training time varies by hardware — approximately 20-40 minutes for 2000 samples / 3 epochs on a modern laptop.
 
 ---
 
@@ -73,22 +70,6 @@ outputs/
 ├── finetuned/                    ← saved LoRA adapter weights
 ├── finetuning_dashboard.png      ← training loss, ROUGE comparison, dataset analysis
 └── finetuning_summary.json       ← full results with all metrics
-```
-
----
-
-## Push to GitHub
-
-```bash
-git init
-echo "venv/" >> .gitignore
-echo "outputs/finetuned/" >> .gitignore
-echo "__pycache__/" >> .gitignore
-git add .
-git commit -m "LLM finetuning suite TinyLlama LoRA PEFT Alpaca instruction following multimodal structured pipeline"
-git remote add origin https://github.com/rajapalagummi/LLM-Finetuning-Suite.git
-git branch -M main
-git push -u origin main
 ```
 
 ---
